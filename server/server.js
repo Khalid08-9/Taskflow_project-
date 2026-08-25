@@ -1,17 +1,16 @@
+require('dotenv').config();
+
 const express = require('express');
 
 const taskRoutes = require('./routes/taskRoutes');
+const connectDatabase = require('./config/database');
 
 const app = express();
 
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
 
-
-// Middleware
 app.use(express.json());
 
-
-// Routes
 app.get('/', (req, res) => {
     res.send('Welcome to TaskFlow API!');
 });
@@ -19,7 +18,16 @@ app.get('/', (req, res) => {
 app.use('/api/tasks', taskRoutes);
 
 
-// Start server
-app.listen(PORT, () => {
-    console.log(`TaskFlow server running on port ${PORT}`);
-});
+const startServer = async () => {
+    try {
+        await connectDatabase();
+
+        app.listen(PORT, () => {
+            console.log(`TaskFlow server running on port ${PORT}`);
+        });
+    } catch (error) {
+        console.error('Failed to start server:', error.message);
+    }
+};
+
+startServer();

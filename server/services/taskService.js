@@ -1,19 +1,18 @@
+const Task = require('../models/Task');
+
 const getAllTasks = async () => {
-    return [
-        {
-            id: 1,
-            title: 'Learn Node.js',
-            completed: false
-        },
-        {
-            id: 2,
-            title: 'Build TaskFlow',
-            completed: false
-        }
-    ];
+    const tasks = await Task.find();
+
+    return tasks;
 };
 
+const createTask = async (taskData) => {
+    const task = await Task.create(taskData);
+
+    return task;
+};
 
 module.exports = {
-    getAllTasks
+    getAllTasks,
+    createTask
 };
