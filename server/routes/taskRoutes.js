@@ -1,17 +1,14 @@
 const express = require('express');
 
 const {
-    getTasks,
-    getTaskById,
-    createTask
-} = require('../controllers/taskController');
+    register,
+    login
+} = require('../controllers/authController');
 
 const router = express.Router();
 
-router.get('/', getTasks);
+router.post('/register', register);
 
-router.get('/:id', getTaskById);
-
-router.post('/', createTask);
+router.post('/login', login);
 
 module.exports = router;

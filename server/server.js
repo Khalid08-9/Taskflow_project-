@@ -4,6 +4,8 @@ const express = require('express');
 
 const taskRoutes = require('./routes/taskRoutes');
 const connectDatabase = require('./config/database');
+const errorHandler = require('./middleware/errorHandler');
+const authRoutes = require('./routes/authRoutes');
 
 const app = express();
 
@@ -16,8 +18,9 @@ app.get('/', (req, res) => {
 });
 
 app.use('/api/tasks', taskRoutes);
+app.use('/api/auth', authRoutes);
 
-
+app.use(errorHandler);
 const startServer = async () => {
     try {
         await connectDatabase();
