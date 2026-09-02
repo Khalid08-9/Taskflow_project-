@@ -46,10 +46,11 @@ const getTaskById = async (taskId) => {
     return task;
 };
 
-const createTask = async (taskData) => {
-    const task = await Task.create(taskData);
-
-    return task;
+const createTask = async (taskData, userId) => {
+    return await Task.create({
+        ...taskData,
+        createdBy: userId
+    });
 };
 
 const updateTask = async (taskId, taskData) => {

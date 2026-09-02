@@ -4,39 +4,31 @@ const taskSchema = new mongoose.Schema(
     {
         title: {
             type: String,
-            required: [true, 'Task title is required'],
-            trim: true,
-            minlength: [3, 'Task title must be at least 3 characters'],
-            maxlength: [100, 'Task title cannot exceed 100 characters']
+            required: [true, 'Title is required'],
+            trim: true
         },
 
         description: {
             type: String,
-            trim: true,
-            maxlength: [500, 'Description cannot exceed 500 characters'],
-            default: ''
+            trim: true
         },
 
         status: {
             type: String,
-            enum: {
-                values: ['todo', 'in-progress', 'completed'],
-                message: 'Status must be todo, in-progress, or completed'
-            },
+            enum: ['todo', 'in-progress', 'completed'],
             default: 'todo'
         },
 
         priority: {
             type: String,
-            enum: {
-                values: ['low', 'medium', 'high'],
-                message: 'Priority must be low, medium, or high'
-            },
+            enum: ['low', 'medium', 'high'],
             default: 'medium'
         },
 
-        dueDate: {
-            type: Date
+        createdBy: {
+            type: mongoose.Schema.Types.ObjectId,
+            ref: 'User',
+            required: true
         }
     },
     {

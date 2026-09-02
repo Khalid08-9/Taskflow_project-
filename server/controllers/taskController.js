@@ -28,12 +28,12 @@ const getTaskById = async (req, res, next) => {
 
 const createTask = async (req, res, next) => {
     try {
-        const task = await taskService.createTask(req.body);
+        const task = await taskService.createTask(
+            req.body,
+            req.user.userId
+        );
 
-        res.status(201).json({
-            message: 'Task created successfully',
-            task
-        });
+        res.status(201).json(task);
     } catch (error) {
         next(error);
     }
