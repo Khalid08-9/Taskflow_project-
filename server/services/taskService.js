@@ -1,6 +1,6 @@
 const Task = require('../models/Task');
 
-const getAllTasks = async (query) => {
+const getAllTasks = async (query, userId) => {
     const {
         page = 1,
         limit = 10,
@@ -11,7 +11,9 @@ const getAllTasks = async (query) => {
     const pageNumber = Number(page);
     const limitNumber = Number(limit);
 
-    const filter = {};
+    const filter = {
+        createdBy: userId
+    };
 
     if (status) {
         filter.status = status;
@@ -40,11 +42,15 @@ const getAllTasks = async (query) => {
         }
     };
 };
-const getTaskById = async (taskId) => {
-    const task = await Task.findById(taskId);
 
-    return task;
+
+const getTaskById = async (taskId, userId) => {
+    return await Task.findOne({
+        _id: taskId,
+        createdBy: userId
+    });
 };
+
 
 const createTask = async (taskData, userId) => {
     return await Task.create({
@@ -53,24 +59,29 @@ const createTask = async (taskData, userId) => {
     });
 };
 
-const updateTask = async (taskId, taskData) => {
-    const task = await Task.findByIdAndUpdate(
-        taskId,
+
+const updateTask = async (taskId, taskData, userId) => {
+    return await Task.findOneAndUpdate(
+        {
+            _id: taskId,
+            createdBy: userId
+        },
         taskData,
         {
             new: true,
             runValidators: true
         }
     );
-
-    return task;
 };
 
-const deleteTask = async (taskId) => {
-    const task = await Task.findByIdAndDelete(taskId);
 
-    return task;
+const deleteTask = async (taskId, userId) => {
+    return await Task.findOneAndDelete({
+        _id: taskId,
+        createdBy: userId
+    });
 };
+
 
 module.exports = {
     getAllTasks,

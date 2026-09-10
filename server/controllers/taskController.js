@@ -1,18 +1,26 @@
 const taskService = require('../services/taskService');
 
+
 const getTasks = async (req, res, next) => {
     try {
-        const result = await taskService.getAllTasks(req.query);
+        const result = await taskService.getAllTasks(
+            req.query,
+            req.user.userId
+        );
 
         res.json(result);
     } catch (error) {
         next(error);
-    }
+    }       
 };
+
 
 const getTaskById = async (req, res, next) => {
     try {
-        const task = await taskService.getTaskById(req.params.id);
+        const task = await taskService.getTaskById(
+            req.params.id,
+            req.user.userId
+        );
 
         if (!task) {
             return res.status(404).json({
@@ -25,6 +33,7 @@ const getTaskById = async (req, res, next) => {
         next(error);
     }
 };
+
 
 const createTask = async (req, res, next) => {
     try {
@@ -39,11 +48,13 @@ const createTask = async (req, res, next) => {
     }
 };
 
+
 const updateTask = async (req, res, next) => {
     try {
         const task = await taskService.updateTask(
             req.params.id,
-            req.body
+            req.body,
+            req.user.userId
         );
 
         if (!task) {
@@ -52,18 +63,19 @@ const updateTask = async (req, res, next) => {
             });
         }
 
-        res.json({
-            message: 'Task updated successfully',
-            task
-        });
+        res.json(task);
     } catch (error) {
         next(error);
     }
 };
 
+
 const deleteTask = async (req, res, next) => {
     try {
-        const task = await taskService.deleteTask(req.params.id);
+        const task = await taskService.deleteTask(
+            req.params.id,
+            req.user.userId
+        );
 
         if (!task) {
             return res.status(404).json({
@@ -78,6 +90,7 @@ const deleteTask = async (req, res, next) => {
         next(error);
     }
 };
+
 
 module.exports = {
     getTasks,
